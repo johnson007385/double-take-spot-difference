@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======================= TITLE / LEVEL SELECT ======================= -->
+  <section id="screen-title" class="screen">
+    <div class="title-hero">
+      <div class="title-eyes" aria-hidden="true"><span class="eye"></span><span class="eye twin"></span></div>
+      <h1 class="game-title">DOUBLE&nbsp;TAKE</h1>
+      <p class="tagline">Two pictures. One is lying. Find every difference before time runs out.</p>
+      <p class="best-score" id="best-score"></p>
+    </div>
+    <div id="level-cards" class="level-cards" role="list" aria-label="Choose a level"></div>
+    <div class="how-to">
+      <div class="how-item"><strong>Click either picture</strong><span>where it differs from its twin. Found spots ring on both panels.</span></div>
+      <div class="how-item"><strong>Chain your finds</strong><span>quick finds build a streak multiplier worth up to ×3.</span></div>
+      <div class="how-item"><strong>Mind the clock</strong><span>a wrong guess costs a life and 5 seconds. Three hints per level.</span></div>
+    </div>
+    <p class="keys-line">Keyboard: arrows move the magnifier · Enter guesses · H hint · P pause · hover for a zoom lens</p>
+  </section>
+
+  <!-- ======================= PLAY ======================= -->
+  <section id="screen-play" class="screen hidden">
+    <header class="play-header">
+      <div class="brand">DOUBLE TAKE</div>
+      <div class="level-name" id="level-name">Level 1 · Harbor at Dawn</div>
+      <div class="header-actions">
+        <div class="score-box">SCORE <strong id="score-value">0</strong></div>
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle sound">🔊</button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game">⏸</button>
+        <button id="btn-quit" class="icon-btn" type="button" aria-label="Back to level select">☰</button>
+      </div>
+    </header>
+
+    <div class="counter-row">
+      <div class="lives" id="lives" aria-label="Lives remaining"></div>
+      <div class="counter-pill" id="counter-pill">0 of 5 found • 5 remain</div>
+      <div class="progress-dots" id="progress-dots" aria-hidden="true"></div>
+      <div class="streak" id="streak"></div>
+      <button id="btn-hint" class="hint-btn" type="button">💡 Hint <span id="hint-count">×3</span></button>
+    </div>
+
+    <div class="timer-wrap" aria-hidden="true">
+      <div class="timer-bar" id="timer-bar"></div>
+      <div class="timer-text" id="timer-text">2:00</div>
+    </div>
+
+    <main class="panels" id="panels">
+      <figure class="panel" id="panel-left">
+        <figcaption>PICTURE A</figcaption>
+        <div class="panel-stage" data-side="left"></div>
+      </figure>
+      <figure class="panel" id="panel-right">
+        <figcaption>PICTURE B — spot what changed</figcaption>
+        <div class="panel-stage" data-side="right"></div>
+      </figure>
+      <div id="lens" class="lens hidden" aria-hidden="true"><div id="lens-inner"></div></div>
+    </main>
+
+    <p class="status-line" id="status-line" aria-live="polite">Study both pictures, then click a difference.</p>
+  </section>
+
+  <!-- ======================= OVERLAY ======================= -->
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <div class="overlay-card" id="overlay-card">
+      <div class="overlay-stars" id="overlay-stars" aria-hidden="true"></div>
+      <h2 id="overlay-title">Level complete!</h2>
+      <p id="overlay-body"></p>
+      <div class="overlay-stats" id="overlay-stats"></div>
+      <div class="overlay-buttons" id="overlay-buttons"></div>
+    </div>
+  </div>
+
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
